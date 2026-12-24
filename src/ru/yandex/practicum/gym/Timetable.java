@@ -4,14 +4,19 @@ import java.util.*;
 
 public class Timetable {
 
-    private final HashMap<DayOfWeek, TreeMap<TimeOfDay, TrainingSession>> timetable = new HashMap<>();
+    private HashMap<DayOfWeek, TreeMap<TimeOfDay, TrainingSession>> timetable;
+
+    public Timetable() {
+        this.timetable = new HashMap<>();
+        for (DayOfWeek day : DayOfWeek.values()) {
+            this.timetable.put(day, new TreeMap<>());
+        }
+    }
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
 
         TreeMap<TimeOfDay, TrainingSession> dayOfWeek = timetable.get(trainingSession.getDayOfWeek());
-        if (dayOfWeek == null){
-            dayOfWeek = new TreeMap<>();
-        }
+
         dayOfWeek.put(trainingSession.getTimeOfDay(), trainingSession);
     }
 
@@ -21,6 +26,7 @@ public class Timetable {
     }
 
     public TrainingSession getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+
 
         return this.timetable.get(dayOfWeek).get(timeOfDay);
     }
